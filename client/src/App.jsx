@@ -8,7 +8,9 @@ export default function App() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    getFurniture().then(setItems).catch((e) => setError(e.message));
+    getFurniture()
+      .then((list) => { setItems(list); setSelectedId(list[0]?.id); })
+      .catch((e) => setError(e.message));
   }, []);
 
   async function handleSave(id, config) {
@@ -20,23 +22,17 @@ export default function App() {
 
   return (
     <main>
-      <h1>Furniture configurator</h1>
-      {error && <p role="alert">{error}</p>}
-      <div className="layout">
-        <ul>
-          {items.map((i) => (
-            <li key={i.id}>
-              <button className="item" aria-pressed={i.id === selectedId} onClick={() => setSelectedId(i.id)}>
-                <strong>{i.name}</strong>
-                <span>L {i.length} × W {i.width} × H {i.height} mm</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        {selected
-          ? <Editor key={selected.id} item={selected} onSave={handleSave} />
-          : <p>Select a product to edit it.</p>}
-      </div>
+      <nav>
+        <h1>OnyxView</h1>
+        {error && <p role="alert">{error}</p>}
+        {items.map((i) => (
+          <button key={i.id} className="item" aria-pressed={i.id === selectedId} onClick={() => setSelectedId(i.id)}>
+            <strong>{i.name}</strong>
+            <span>{i.length} × {i.width} × {i.height} mm</span>
+          </button>
+        ))}
+      </nav>
+      {selected && <Editor key={selected.id} item={selected} onSave={handleSave} />}
     </main>
   );
 }

@@ -12,7 +12,7 @@ Needs Node 20.6+ and PostgreSQL.
 3. Frontend (terminal 2): `cd client`, `npm install`, `npm run dev`, open http://localhost:5173
 
 ## Structure
-- `client/src`: `App` (list and selection), `Editor` (form), `Preview` (SVG), `api.js` (all HTTP calls)
+- `client/src`: `App` (list and selection), `Editor` (form), `Preview` (Three.js scene), `models.js` (furniture built from boxes), `textures.js` (canvas skins), `api.js` (all HTTP calls)
 - `server`: `index.js` (routes, validation, SQL), `db.js` (connection pool)
 - `database/schema.sql`: tables and sample products
 
@@ -51,4 +51,4 @@ values replace defaults. CHECK constraints guard the data a second time.
 
 ## Limitations
 One shared configuration per product (no users or history); no automated tests;
-the preview is a simple box, not a product model.
+models are simplified shapes built in code.
