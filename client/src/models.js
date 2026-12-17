@@ -30,9 +30,9 @@ export function buildModel(name, L, W, H, material) {
       box(0.02, Math.min(0.3, H * 0.2), 0.02, s * 0.05, H * 0.45, W / 2 + 0.01, dark);
     });
   } else if (name === 'Study Table') {
-    box(L, 0.04, W, 0, H - 0.04, 0);
-    legs(H - 0.04, 0.05, dark);
-    box(L * 0.3, H * 0.2, W * 0.9, L * 0.28, H * 0.8 - 0.04, 0);
+    box(L, 0.06, W, 0, H - 0.06, 0);
+    legs(H - 0.06, 0.07, dark);
+    box(L * 0.3, H * 0.2, W * 0.9, L * 0.28, H * 0.8 - 0.06, 0);
   } else {
     legs(H * 0.12, 0.08, dark);
     box(L, H * 0.23, W, 0, H * 0.12, 0);
